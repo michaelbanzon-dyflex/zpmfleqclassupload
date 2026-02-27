@@ -1,0 +1,180 @@
+{
+  "_version": "1.48.0",
+  "sap.app": {
+    "id": "zpmfleqclassupload",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.19.3",
+      "toolsId": "ec3af42a-fbe3-414c-b47f-4cf31f6a92e3"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/API_FUNCTIONALLOCATION/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "API_CLFN_CHARACTERISTIC_ANNO_MDL": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='API_CLFN_CHARACTERISTIC_ANNO_MDL',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/API_CLFN_CHARACTERISTIC_SRV/API_CLFN_CHARACTERISTIC_ANNO_MDL.xml"
+        }
+      },
+      "API_CLFN_CHARACTERISTIC_SRV": {
+        "uri": "/sap/opu/odata/sap/API_CLFN_CHARACTERISTIC_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "API_CLFN_CHARACTERISTIC_ANNO_MDL"
+          ],
+          "localUri": "localService/API_CLFN_CHARACTERISTIC_SRV/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "API_CLFN_CLASS_ANNO_MDL": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='API_CLFN_CLASS_ANNO_MDL',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/API_CLFN_CLASS_SRV/API_CLFN_CLASS_ANNO_MDL.xml"
+        }
+      },
+      "API_CLFN_CLASS_SRV": {
+        "uri": "/sap/opu/odata/sap/API_CLFN_CLASS_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "API_CLFN_CLASS_ANNO_MDL"
+          ],
+          "localUri": "localService/API_CLFN_CLASS_SRV/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "API_EQUIPMENT": {
+        "uri": "/sap/opu/odata/sap/API_EQUIPMENT/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/API_EQUIPMENT/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.108.21",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zpmfleqclassupload.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      },
+      "API_CLFN_CHARACTERISTIC_SRV": {
+        "dataSource": "API_CLFN_CHARACTERISTIC_SRV",
+        "preload": true,
+        "settings": {}
+      },
+      "API_CLFN_CLASS_SRV": {
+        "dataSource": "API_CLFN_CLASS_SRV",
+        "preload": true,
+        "settings": {}
+      },
+      "API_EQUIPMENT": {
+        "dataSource": "API_EQUIPMENT",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ],
+      "js": [
+        {
+          "uri": "utils/xlsx.full.min.js"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "async": true,
+        "viewPath": "zpmfleqclassupload.view",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "clearControlAggregation": false
+      },
+      "routes": [
+        {
+          "name": "RouteView1",
+          "pattern": ":?query:",
+          "target": [
+            "TargetView1"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetView1": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "View1",
+          "viewName": "View1"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "zpmfleqclassupload.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "App"
+    }
+  }
+}

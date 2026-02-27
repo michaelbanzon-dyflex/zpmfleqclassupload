@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "3.1"
+metadata:
+  name: zpmfleqclassupload
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          destination: S4D100
+          url: http://sds4app01:443
+          client: '100'
+        app:
+          name: ZPM_FLEQ_CLASS
+          description: FL/EQ Class Bulk Upload
+          package: Z001
+          transport: S4DK905394
+        exclude:
+          - /test/

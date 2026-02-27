@@ -1,0 +1,143 @@
+<mvc:View controllerName="zpmfleqclassupload.controller.View1" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc"
+	xmlns:semantic="sap.f.semantic" xmlns:f="sap.ui.layout.form" xmlns:u="sap.ui.unified" xmlns:l="sap.ui.layout">
+	<Page id="page" navButtonPress="onNavBack" showNavButton="true" title="Bulk Upload">
+		<content>
+			<IconTabBar select="onTabSelect" expandable="false" id="uploadTabBar">
+				<items>
+					<IconTabFilter text="Select Object" icon="sap-icon://sys-help" id="objectTab" design="Horizontal" key="object">
+						<content>
+							<VBox class="sapUiSmallMargin">
+								<Label text="Object" labelFor="GroupA"/>
+								<RadioButtonGroup id="GroupA">
+									<RadioButton text="Functional Location" selected="true"/>
+									<RadioButton text="Equipment"/>
+								</RadioButtonGroup>
+							</VBox>
+						</content>
+					</IconTabFilter>
+					<IconTabSeparator icon="sap-icon://open-command-field" visible="true"/>
+					<IconTabFilter text="Upload File" icon="sap-icon://upload" id="uploadTab" design="Horizontal" key="upload">
+						<content>
+							<l:VerticalLayout>
+								<u:FileUploader id="fileUploader" name="myFileUpload" tooltip="Upload your file to the local server" uploadComplete="handleUploadComplete"
+									change="handleValueChange" typeMissmatch="handleTypeMissmatch" style="Emphasized" fileType="xlsx,XLSX"
+									placeholder="Choose a file for Upload...">
+									<!--	<u:parameters>
+										<u:FileUploaderParameter name="Accept-CH" value="Viewport-Width"/>
+										<u:FileUploaderParameter name="Accept-CH" value="Width"/>
+										<u:FileUploaderParameter name="Accept-CH-Lifetime" value="86400"/>
+									</u:parameters>-->
+								</u:FileUploader>
+							</l:VerticalLayout>
+						</content>
+					</IconTabFilter>
+					<IconTabSeparator icon="sap-icon://open-command-field" visible="true"/>
+					<IconTabFilter text="Details" icon="sap-icon://excel-attachment" id="detailsTab" design="Horizontal" key="details">
+						<content>
+							<Table items="{excelModel>/items}">
+								<columns>
+									<Column>
+										<Label text="Record Number"/>
+									</Column>
+									<Column>
+										<Label text="Transaction Type"/>
+									</Column>
+									<Column>
+										<Label text="{worklistView>/labelFLEQ}"/>
+									</Column>
+									<Column>
+										<Label text="Class Type"/>
+									</Column>
+									<Column>
+										<Label text="Class Name"/>
+									</Column>
+									<Column>
+										<Label text="Characteristic Name"/>
+									</Column>
+									<Column>
+										<Label text="Characteristic Value"/>
+									</Column>
+								</columns>
+								<items>
+									<ColumnListItem>
+										<cells>
+											<Text text="{excelModel>Record Number}"/>
+											<Text text="{excelModel>Transaction Type}"/>
+											<Text text="{= ${excelModel>Functional Location} || ${excelModel>Equipment}}"/>
+											<Text text="{excelModel>Class Type}"/>
+											<Text text="{excelModel>Class Name}"/>
+											<Text text="{excelModel>Characteristic Name}"/>
+											<Text text="{excelModel>Characteristic Value}"/>
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</content>
+					</IconTabFilter>
+					<IconTabSeparator icon="sap-icon://open-command-field" visible="true"/>
+					<IconTabFilter text="Results" icon="sap-icon://document-text" id="resultsTab" design="Horizontal" key="results">
+						<content>
+							<Table items="{excelModel>/items}" id="tableResults">
+								<columns>
+									<Column>
+										<Label text="Record Number"/>
+									</Column>
+									<Column>
+										<Label text="Transaction Type"/>
+									</Column>
+									<Column>
+										<Label text="{worklistView>/labelFLEQ}"/>
+									</Column>
+									<Column>
+										<Label text="Class Type"/>
+									</Column>
+									<Column>
+										<Label text="Class Name"/>
+									</Column>
+									<Column>
+										<Label text="Characteristic Name"/>
+									</Column>
+									<Column>
+										<Label text="Characteristic Value"/>
+									</Column>
+									<Column>
+										<Label text="Status"/>
+									</Column>
+									<Column>
+										<Label text="Message"/>
+									</Column>
+								</columns>
+								<items>
+									<ColumnListItem>
+										<cells>
+											<Text text="{excelModel>Record Number}"/>
+											<Text text="{excelModel>Transaction Type}"/>
+											<Text text="{= ${excelModel>Functional Location} || ${excelModel>Equipment}}"/>
+											<Text text="{excelModel>Class Type}"/>
+											<Text text="{excelModel>Class Name}"/>
+											<Text text="{excelModel>Characteristic Name}"/>
+											<Text text="{excelModel>Characteristic Value}"/>
+											<Text text="{excelModel>Status}"/>
+											<Text text="{excelModel>Message}"/>
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</content>
+					</IconTabFilter>
+				</items>
+			</IconTabBar>
+		</content>
+		<footer>
+			<OverflowToolbar id="footerToolbar">
+				<ToolbarSpacer/>
+				<Button text="Previous" width="150px" id="previousButton" type="Emphasized" press="onPreviousButtonPress"
+					visible="{worklistView>/backButtonVisible}"/>
+				<Button text="Next" width="150px" id="nextButton" type="Emphasized" press="onNextButtonPress" visible="{worklistView>/nextButtonVisible}"/>
+				<Button text="Upload File" width="150px" press="handleUploadPress" type="Emphasized" visible="{worklistView>/uploadButtonVisible}"/>
+				<Button text="Save" width="150px" id="saveButton" type="Emphasized" press="onSaveButtonPress" visible="{worklistView>/saveButtonVisible}"/>
+				<content/>
+			</OverflowToolbar>
+		</footer>
+	</Page>
+</mvc:View>
